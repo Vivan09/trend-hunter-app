@@ -1,0 +1,72 @@
+/* Стили отдельных разделов. Общие детали живут в components.css. */
+
+.empty p {
+  max-width: 62ch;
+  margin-inline: auto;
+}
+
+.cta {
+  padding: 12px 20px;
+  border-radius: var(--r-pill);
+  background: var(--act);
+  color: var(--act-ink);
+  font-weight: 700;
+  font-family: var(--font-body);
+  font-size: var(--step--1);
+  white-space: nowrap;
+  transition: transform 0.14s ease, opacity 0.14s ease;
+}
+
+.cta:hover {
+  transform: translateY(-1px);
+}
+
+.cta[disabled] {
+  opacity: 0.55;
+  cursor: progress;
+  transform: none;
+}
+
+.chart__table {
+  margin-top: 14px;
+  font-family: var(--font-body);
+  font-size: var(--step--1);
+  color: var(--dim);
+}
+
+.chart__table summary {
+  cursor: pointer;
+}
+
+/* --- таблицы --- */
+
+.table-wrap {
+  overflow-x: auto;
+  margin-top: 12px;
+}
+
+.chart__table table {
+  width: 100%;
+  margin-top: 10px;
+  border-collapse: collapse;
+  font-family: var(--font-body);
+  font-size: var(--step--1);
+}
+
+.chart__table th,
+.chart__table td {
+  padding: 8px 12px 8px 0;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+  white-space: nowrap;
+}
+
+.chart__table th {
+  color: var(--mut);
+  font-weight: 400;
+}
+
+details > summary {
+  min-height: 32px;
+  cursor: pointer;
+}

@@ -1,0 +1,121 @@
+/* Слой Mini App: живёт только в бандле, сборка врезает его последним. Палитра та же, что на ПК;
+ * здесь только телефон: нижний таб-бар вместо верхней навигации, безопасные зоны и крупные цели. */
+
+:root {
+  --pad: 16px;
+  --gap: 12px;
+}
+
+.topbar {
+  position: static;
+  padding-top: var(--tg-content-safe-area-inset-top, var(--tg-safe-area-inset-top, env(safe-area-inset-top, 0px)));
+}
+
+html {
+  scroll-padding-top: 8px;
+}
+
+.topbar__row {
+  flex-wrap: nowrap;
+  gap: 10px;
+  justify-content: space-between;
+  min-height: 52px;
+  padding-top: 0;
+}
+
+/* Верхняя навигация на телефоне вне досягаемости большого пальца. */
+.topbar .nav {
+  display: none;
+}
+
+.topbar__data {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--bar-soft);
+  font-size: var(--step--2);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.topbar__data--stale {
+  color: var(--bar-warn);
+}
+
+main {
+  padding: 16px 0 calc(96px + env(safe-area-inset-bottom, 0px));
+}
+
+.water {
+  margin-bottom: calc(-96px - env(safe-area-inset-bottom, 0px));
+  padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px));
+  background: var(--water-6);
+}
+
+.tabbar {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 40;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  padding-bottom: var(--tg-safe-area-inset-bottom, env(safe-area-inset-bottom, 0px));
+  background: var(--bar);
+}
+
+.tabbar a {
+  display: grid;
+  place-items: center;
+  min-height: 56px;
+  border-top: 4px solid transparent;
+  color: var(--bar-soft);
+  font-size: var(--step--1);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.tabbar a.is-active {
+  color: #fff;
+  border-top-color: var(--act);
+}
+
+.shell {
+  width: calc(100% - 28px);
+}
+
+.layer {
+  padding-inline: 14px;
+}
+
+/* Управление в один ряд, листается вбок. */
+.switch {
+  flex-wrap: nowrap;
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.switch button {
+  flex: none;
+  white-space: nowrap;
+}
+
+/* Пальцы, а не курсор: цель не меньше 44px. */
+.checklink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 14px;
+}
+.switch button,
+.cta {
+  min-height: 44px;
+}
+
+/* Шрифт полей не меньше 16px: иначе iOS при фокусе зумит всю страницу. */
+.search__input,
+.addtrend input {
+  font-size: 16px;
+}
+
+.section {
+  margin-top: 26px;
+}

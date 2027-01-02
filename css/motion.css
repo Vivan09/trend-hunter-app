@@ -1,0 +1,41 @@
+/* Слой движения. Подключён последним из общих: без него всё работает, только без анимации. */
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+/* backwards, а не both: both навсегда удержал бы конечный кадр и отключил :hover у карточек. */
+.rise {
+  animation: rise var(--t-base) var(--ease) backwards;
+}
+
+/* Мерцание заглушки; её форма — в components.css. */
+.skel {
+  background-image: linear-gradient(90deg, var(--card) 0%, var(--skel-tint) 50%, var(--card) 100%);
+  background-size: 200% 100%;
+  animation: skel-shimmer var(--t-shimmer) linear infinite;
+}
+
+@keyframes skel-shimmer {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
+}
+
+/* Быстрый ответ заглушку не покажет: она проявляется с задержкой. */
+.skel-group {
+  animation: rise var(--t-base) var(--ease) var(--skel-delay) backwards;
+  pointer-events: none;
+}
+
+.cta:not([disabled]):active,
+.switch button:not([disabled]):active {
+  transform: scale(0.97);
+  transition: transform var(--t-fast) var(--ease);
+}

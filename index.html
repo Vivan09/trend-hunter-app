@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Trend Hunter</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230f4c5c'/%3E%3Cpath d='M5 13q5.500-5 11 0t11 0M5 21q5.500-5 11 0t11 0' fill='none' stroke='%23fff' stroke-width='3'/%3E%3Ccircle cx='16' cy='8' r='4' fill='%23ff5a36'/%3E%3C/svg%3E"
+    />
+    <script src="js/theme.js"></script>
+    <link rel="stylesheet" href="css/tokens.css" />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/components.css" />
+    <link rel="stylesheet" href="css/views.css" />
+    <link rel="stylesheet" href="css/motion.css" />
+    <link rel="stylesheet" href="css/sonar.css" />
+    <link
+      rel="preload"
+      href="fonts/SofiaSans-cyrillic.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+      <link rel="stylesheet" href="css/miniapp.css" />
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+  <body>
+    <!-- Шапка живёт вне .shell: её фон и кромка тянутся на всю ширину окна,
+         а контент внутри выравнивает тот же .shell на строке. -->
+    <header class="topbar">
+      <div class="shell topbar__row">
+        <a class="wordmark" href="#/">Trend Hunter</a>
+        <nav class="nav" aria-label="Разделы">
+          <a href="#/">Имена</a>
+          <a href="#/signals">Сигналы</a>
+          <a href="#/mygames">Мои игры</a>
+          <a href="#/system">Система</a>
+          <a href="#/base">База</a>
+        </nav>
+        <button class="theme" id="theme" type="button">Тёмный режим</button>
+      </div>
+    </header>
+    <div class="shell">
+      <main id="view" tabindex="-1"></main>
+    </div>
+    <script type="module" src="js/main.js"></script>
+      <script type="module" src="js/miniapp.js"></script>
+</body>
+</html>
